@@ -22,7 +22,7 @@ public class DashboardController {
     @FXML private TableColumn<InmuebleComponent, Integer> colPisos;
     @FXML private TableColumn<InmuebleComponent, String> colPrecio;
 
-    // Formulario embebido en el dashboard
+
     @FXML private VBox formPane;
     @FXML private TextField txtId;
     @FXML private TextField txtCiudad;
@@ -31,7 +31,7 @@ public class DashboardController {
     @FXML private TextField txtPrecio;
     @FXML private ComboBox<TipoInmueble> cbTipo;
 
-    // Menú de extras (según código: Piscina, Garaje)
+    
     @FXML private MenuButton menuExtras;
     @FXML private CheckMenuItem miPiscina;
     @FXML private Spinner<Integer> spGarajes;
@@ -45,7 +45,7 @@ public class DashboardController {
 
     @FXML
     public void initialize() {
-        // Configurar columnas
+        
         colId.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getId()));
         colDescripcion.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getDescripcion()));
         colCiudad.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getCiudad()));
@@ -56,13 +56,13 @@ public class DashboardController {
         tableInmuebles.setItems(data);
         recargarDatos();
 
-        // Inicializar combos y spinners del formulario
+        
         cbTipo.getItems().setAll(TipoInmueble.values());
         spHabit.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 50, 0));
         spPisos.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100, 1));
         spGarajes.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 10, 0));
 
-        // Actualizar texto del menú Extras según selección
+        
         miPiscina.selectedProperty().addListener((obs, a, b) -> actualizarTextoMenuExtras());
         spGarajes.valueProperty().addListener((obs, a, b) -> actualizarTextoMenuExtras());
         actualizarTextoMenuExtras();
@@ -81,7 +81,7 @@ public class DashboardController {
         data.setAll(lista);
     }
 
-    // Acciones barra lateral
+
     @FXML
     private void onCrear() {
         mostrarFormularioCrear();
@@ -114,8 +114,6 @@ public class DashboardController {
             recargarDatos();
         }
     }
-
-    // Botones del formulario
     @FXML
     private void onGuardar() {
         try {
@@ -180,7 +178,7 @@ public class DashboardController {
                 break;
             }
         }
-        // Extras no se pueden inferir con precisión del decorador sin introspección; dejar valores por defecto
+        
         miPiscina.setSelected(false);
         spGarajes.getValueFactory().setValue(0);
         actualizarTextoMenuExtras();
@@ -217,3 +215,4 @@ public class DashboardController {
         alert.showAndWait();
     }
 }
+
