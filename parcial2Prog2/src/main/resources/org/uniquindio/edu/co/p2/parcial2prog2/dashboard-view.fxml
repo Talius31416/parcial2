@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.uniquindio.edu.co.p2.parcial2prog2.DashboardController">
+    <top>
+        <HBox spacing="10" style="-fx-background-color: linear-gradient(to right, #2C3E50, #4CA1AF); -fx-padding: 16;">
+            <Label text="Gestor de Inmuebles" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="12" style="-fx-background-color: #f5f7fa;" BorderPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="16" right="12" bottom="16" left="12"/>
+            </padding>
+            <Button fx:id="btnCrear" text="Crear Inmueble" onAction="#onCrear" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="btnActualizar" text="Actualizar Inmueble" onAction="#onActualizar" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="btnEliminar" text="Eliminar Inmueble" onAction="#onEliminar" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Separator/>
+            <Label text="Dashboard" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 8 0 0 0;"/>
+            <Label text="Los inmuebles se muestran en la tabla" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11;"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="8" style="-fx-padding: 16;">
+            <TableView fx:id="tableInmuebles">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="220"/>
+                    <TableColumn fx:id="colCiudad" text="Ciudad" prefWidth="120"/>
+                    <TableColumn fx:id="colHabitaciones" text="Habitaciones" prefWidth="110"/>
+                    <TableColumn fx:id="colPisos" text="Pisos" prefWidth="80"/>
+                    <TableColumn fx:id="colPrecio" text="Precio" prefWidth="140"/>
+                </columns>
+            </TableView>
+            <Label text="Seleccione un inmueble para actualizar o eliminar" style="-fx-text-fill: #7f8c8d; -fx-font-size: 11;"/>
+        </VBox>
+    </center>
+    <right>
+        <VBox fx:id="formPane" spacing="10" style="-fx-padding: 16; -fx-background-color: #ffffff; -fx-border-color: #e0e6ed; -fx-border-width: 0 0 0 1;" visible="false" managed="false">
+            <Label text="Formulario" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="80"/>
+                    <ColumnConstraints minWidth="180"/>
+                </columnConstraints>
+                <children>
+                    <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtId" promptText="ID" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Ciudad:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCiudad" promptText="Ciudad" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Habitaciones:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Spinner fx:id="spHabit" editable="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Pisos:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Spinner fx:id="spPisos" editable="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Precio:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPrecio" promptText="Precio" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Tipo:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbTipo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Extras:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <MenuButton fx:id="menuExtras" text="Seleccionar extras" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                        <items>
+                            <CheckMenuItem fx:id="miPiscina" text="Piscina (+$50.000.000)"/>
+                            <CustomMenuItem hideOnClick="false">
+                                <content>
+                                    <HBox spacing="8">
+                                        <Label text="Garajes:"/>
+                                        <Spinner fx:id="spGarajes" editable="true"/>
+                                    </HBox>
+                                </content>
+                            </CustomMenuItem>
+                        </items>
+                    </MenuButton>
+                </children>
+            </GridPane>
+            <HBox spacing="8">
+                <Button text="Guardar" onAction="#onGuardar" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Cancelar" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>
